@@ -1,7 +1,7 @@
 #!/bin/bash
 cd "$(dirname "$0")"
 
-if [ -f .pma-initialized ]; then
+if [ -f /etc/phpmyadmin/.pma-initialized ]; then
   exit 0
 fi
 
@@ -12,4 +12,4 @@ sed -i "s/\$cfg\['Servers'\]\[\$i\]\['controlpass'\] = 'pmapass';/\$cfg\['Server
 mariadb -h $PMA_HOST -u $PMA_USER -p"$PMA_PASSWORD" -e "CREATE USER 'pma'@'%' IDENTIFIED VIA mysql_native_password USING PASSWORD('$pma_password'); GRANT SELECT, INSERT, UPDATE, DELETE ON \`phpmyadmin\`.* TO 'pma'@'%';"
 mariadb -h $PMA_HOST -u $PMA_USER -p"$PMA_PASSWORD" < /var/www/html/sql/create_tables.sql
 
-touch .pma-initialized
+touch /etc/phpmyadmin/.pma-initialized
