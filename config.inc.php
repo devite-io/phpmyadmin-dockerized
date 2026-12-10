@@ -16,7 +16,7 @@ $i = 0;
  */
 $i++;
 
-$cfg['Servers'][$i]['hide_db'] = 'information_schema|performance_schema|mysql|sys|phpmyadmin';
+$cfg['Servers'][$i]['hide_db'] = '^mysql|information_schema|performance_schema|phpmyadmin$';
 $cfg['Servers'][$i]['compress'] = false;
 $cfg['Servers'][$i]['AllowNoPassword'] = false;
 $cfg['Servers'][$i]['auth_type'] = 'cookie';
